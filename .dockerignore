@@ -1,0 +1,4 @@
+.git
+.env*
+instance
+__pycache__
