@@ -7,7 +7,16 @@ services:
       # `WEB_PORT=<port> docker compose up` と整合する形)。
       - "${WEB_PORT:-8080}:8000"
     environment:
+      SECRET_KEY: ${SECRET_KEY:-}
+      POST_PASSWORD: ${POST_PASSWORD:-}
+      X_TOKEN: ${X_TOKEN:-}
+      IG_TOKEN: ${IG_TOKEN:-}
+      IG_USER_ID: ${IG_USER_ID:-}
+      YT_TOKEN: ${YT_TOKEN:-}
+      TIKTOK_TOKEN: ${TIKTOK_TOKEN:-}
       DATABASE_URL: postgresql://app:app@db:5432/sns_douji_toukou_app
+    volumes:
+      - history:/app/instance
     depends_on:
       - db
     restart: unless-stopped
@@ -21,4 +30,5 @@ services:
       - db_data:/var/lib/postgresql/data
     restart: unless-stopped
 volumes:
+  history:
   db_data:
